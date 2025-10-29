@@ -75,6 +75,13 @@ DEBUG=internal-boundaries eslint .
 - Makes refactors safer by preventing cross-module coupling on internals.
 - Keeps architectural boundaries clear and intentional.
 
+## Background
+This rule is inspired by Go's "internal" packages design. In Go, any code placed under an internal/ directory can only be imported by code within the same parent directory tree. This plugin brings that simple and effective encapsulation concept to JavaScript/TypeScript projects.
+
+Further reading on Go's design:
+- Go 1.4 release notes: https://golang.org/doc/go1.4#internalpackages
+- cmd/go docs (Internal Directories): https://golang.org/cmd/go/#hdr-Internal_Directories
+
 ## Configuration
 This rule has no options. It's either on or off:
 
