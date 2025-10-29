@@ -4,7 +4,7 @@ import assert from 'assert';
 
 import tsConfig from '../../tsconfig.json';
 import { createImportTest, ruleTester } from '../test-utils/rule-tester.js';
-import explicitInternalBoundaries from './explicit-internal-boundaries.js';
+import internalBoundaries from './internal-boundaries.js';
 
 // assert that the tsconfig paths are still defined
 void test.it('tsconfig.json still matches test requirements', () => {
@@ -12,7 +12,7 @@ void test.it('tsconfig.json still matches test requirements', () => {
 	assert.deepEqual(tsConfig.compilerOptions.paths['~/*'], ['./*'], 'tsconfig.json#paths are changed!');
 });
 
-ruleTester.run('explicit-internal-boundaries', explicitInternalBoundaries, {
+ruleTester.run('no-outside-imports', internalBoundaries, {
 	valid: [
 		// Import from a same sibling internal directory
 		['./app/module/routes/index.ts', '../internal/util.ts'],

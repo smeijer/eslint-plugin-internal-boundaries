@@ -1,3 +1,3 @@
 import Debug from 'debug';
 
-export const debug = Debug('explicit-internal-boundaries');
+export const debug = Debug('internal-boundaries');
